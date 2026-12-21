@@ -14,6 +14,8 @@ A list of package manager.
 
 [[https://github.com/damon-kwok/awesome-package-manager][Homepage]]
 
+† Story: [[https://github.com/parsaM110/awesome-package-manager/blob/main/corepack.org][Corepack — the tool, the timeline, and the politics]]
+
 [[https://imgs.xkcd.com/comics/packages.png]]
 
 ** Programming Languages
@@ -71,7 +73,7 @@ A list of package manager.
 | [[https://www.idris-lang.org/][Idris]]               | [[https://github.com/idris-lang/Idris2][https://img.shields.io/github/last-commit/idris-lang/Idris2.svg]]           | [[https://www.idris-lang.org/download/][Cabal/Stack]]        | [[https://www.idris-lang.org/documentation/packages/][idris]] (Built-in)        | [[https://github.com/idris-lang/Idris-dev/wiki/Libraries][Libraries]]                   |
 | *[[https://julialang.org/][Julia]]*             | [[https://github.com/JuliaLang/Julia][https://img.shields.io/github/last-commit/JuliaLang/Julia.svg]]             | [[https://julialang.org/downloads/][Download]]           | [[https://pkg.julialang.org/][Pkg]] (Built-in)          | [[https://pkg.julialang.org/][JuliaRepository]]             |
 | [[https://kotlinlang.org/][Kotlin]]              | [[https://github.com/jetbrains/kotlin][https://img.shields.io/github/last-commit/jetbrains/kotlin.svg]]            | [[https://sdkman.io/sdks#java][SDKMAN]]             | [[http://maven.apache.org/download.cgi][Maven]]/[[https://gradle.org/][Gradle]]            | [[https://mvnrepository.com/][MavenRepository]]             |
-| [[https://nodejs.org/][Nodejs]]              | [[https://github.com/nodejs/node][https://img.shields.io/github/last-commit/nodejs/node.svg]]                 | [[https://github.com/tj/n][n]]/[[https://github.com/creationix/nvm][nvm]]              | [[https://www.npmjs.com/][npm]]/[[https://classic.yarnpkg.com/en/docs/install][yarn]]                | [[https://www.npmjs.com/][NPMRepo]]/[[https://yarnpkg.com/en/packages][YarnRepo]]            |
+| [[https://nodejs.org/][Nodejs]]              | [[https://github.com/nodejs/node][https://img.shields.io/github/last-commit/nodejs/node.svg]]                 | [[https://github.com/tj/n][n]]/[[https://github.com/creationix/nvm][nvm]]/[[https://github.com/nodejs/corepack][corepack]]†      | [[https://www.npmjs.com/][npm]]/[[https://yarnpkg.com/][yarn]]/[[https://pnpm.io/][pnpm]]                | [[https://www.npmjs.com/][NPMRepo]]/[[https://yarnpkg.com/en/packages][YarnRepo]]            |
 | [[https://github.com/oilshell/oil][Oil]] Shell           | [[https://github.com/oilshell/oil][https://img.shields.io/github/last-commit/oilshell/oil.svg]]                | /                  | /                       | /                           |
 | [[http://www.purescript.org/][PureScript]]          | [[https://github.com/purescript/purescript][https://img.shields.io/github/last-commit/purescript/purescript.svg]]       | [[https://github.com/purescript/documentation/blob/master/guides/Getting-Started.md][NPM]]                | [[https://github.com/purescript/psc-package][psc-package]]             | [[https://github.com/purescript/package-sets/blob/master/packages.json][packages.json]]               |
 | [[https://cran.r-project.org/][R]]                   | [[https://github.com/r-lib/rlang][https://img.shields.io/github/last-commit/r-lib/rlang.svg]]                 | [[https://cran.r-project.org/][Download]]           | [[https://www.r-pkg.org][CRAN]] (Built-in)         | [[https://www.r-pkg.org/][METACRAN]]                    |
