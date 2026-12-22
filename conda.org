@@ -1,0 +1,47 @@
+#+TITLE:     conda — the ecosystem, the channels, and the Anaconda drama
+#+OPTIONS: toc:nil creator:nil author:nil email:nil timestamp:nil html-postamble:nil
+
+Conda is not python-only tooling: it is a cross-language binary package and environment system. This file separates the *tools* (conda, mamba, micromamba) from the *channels* (defaults, conda-forge) — a distinction that trips up almost everyone.
+
+* The family (tools vs channels — this matters)
+| Name         | What it is                                                        | Who runs it      |
+|--------------+-------------------------------------------------------------------+------------------|
+| conda        | The original package + environment manager                        | Anaconda Inc     |
+| mamba        | Fast C++ drop-in replacement; same commands, same environments    | QuantStack       |
+| micromamba   | Same thing as a single zero-bootstrap binary                      | QuantStack       |
+| rattler/pixi | Rust reimplementation of the client + project tooling on the same format | QuantStack |
+| defaults     | Anaconda Inc's official channel                                   | Anaconda Inc     |
+| conda-forge  | NOT a tool — a community-run channel (repository) of conda packages | community      |
+| Miniconda    | Minimal installer, defaults-channel-first                         | Anaconda Inc     |
+| Miniforge    | Minimal installer, conda-forge-first                              | conda-forge      |
+
+* Why conda is not just a python thing
+- Its packages carry arbitrary binaries: C/C++ libraries (MKL, CUDA, GDAL), compilers, R, Python — a full toolchain pinned inside one environment.
+- The format is language-agnostic; pip/venv/uv cannot do native dependencies. ~pixi~ uses conda packages as the general polyglot dev-environment backend to prove exactly this.
+- The solver resolves interpreter + native libraries together, which is why it stuck in scientific/compute stacks.
+
+* Timeline
+| When      | What happened                                                              |
+|-----------+----------------------------------------------------------------------------|
+| 2012      | Anaconda Inc ships conda + the Anaconda distribution.                      |
+| ~2016     | conda-forge starts as the community-built, vendor-neutral channel.         |
+| 2019      | mamba ships (QuantStack): libsolv-based solver, drop-in for conda.         |
+| 2020-08   | Anaconda ToS: ~defaults~ channel becomes paid for orgs with 200+ people.   |
+| 2020+     | Community answer: miniforge (conda-forge-based) overtakes miniconda.       |
+| ~2021     | micromamba: zero-bootstrap single binary.                                  |
+| 2024      | conda-libmamba-solver becomes conda's default solver. (verify)             |
+| 2023-2025 | Anaconda v. Anthropic over scraping anaconda.com. (verify details/dates)   |
+
+* The split that explains everything
+- The *format* won: conda packages are the de-facto way to ship scientific binary stacks.
+- The *build labor* is community: conda-forge maintainers build and patch most packages people actually install.
+- The *brand and the defaults channel* are a company: Anaconda Inc monetizes the name, and the 2020 ToS made "the default thing" a licensing trap for enterprise.
+
+* Opinion
+#+BEGIN_QUOTE
+Conda's civil war isn't runtime-vs-package-manager like Corepack's — it's channel politics. The community maintains the packages, a company owns the trademark, and the healthy move was never "leave conda," it was "switch channels" (defaults → conda-forge) and "switch clients" (conda → mamba → rattler/pixi). Miniforge-by-default is the quiet verdict on who actually keeps this ecosystem alive.
+#+END_QUOTE
+
+* Sources
+- [[https://github.com/conda/conda][conda repo]], [[https://github.com/mamba-org/mamba][mamba repo]], [[https://conda-forge.org/][conda-forge]], [[https://github.com/conda-forge/miniforge][miniforge]], [[https://pixi.sh/][pixi]]
+- Verify exact ToS threshold wording and the Anaconda/Anthropic case status before trusting the Timeline.

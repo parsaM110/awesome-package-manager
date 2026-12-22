@@ -16,6 +16,8 @@ A list of package manager.
 
 † Story: [[https://github.com/parsaM110/awesome-package-manager/blob/main/corepack.org][Corepack — the tool, the timeline, and the politics]]
 
+‡ Story: [[https://github.com/parsaM110/awesome-package-manager/blob/main/conda.org][Conda — the ecosystem, the channels, and the Anaconda drama]]
+
 [[https://imgs.xkcd.com/comics/packages.png]]
 
 ** Programming Languages
@@ -292,7 +294,7 @@ A list of package manager.
 | *[[http://www.zsh.org/][Oh-my-zsh]]*          | [[https://github.com/robbyrussell/oh-my-zsh][Install]]   | [[http://antigen.sharats.me/][Antigen]]           | [[https://github.com/unixorn/awesome-zsh-plugins#plugins][Plugins]]     |
 | IoT                  | None      | [[http://platformio.org/][PlatformaIO]]       | [[http://platformio.org/lib][Libraries]]   |
 | [[https://github.com/kdeldycke/meta-package-manager][Meta Package Manager]] | [[https://kdeldycke.github.io/meta-package-manager/install.html][Install]]   | A lot             | None        |
-| [[https://github.com/conda/conda][Conda]]              | [[https://docs.conda.io/en/latest/miniconda.html][Miniconda]] | [[https://mamba.readthedocs.io/][Mamba]]           | [[https://anaconda.org/][Anaconda.org]]  |
+| [[https://github.com/conda/conda][Conda]]‡             | [[https://docs.conda.io/en/latest/miniconda.html][Miniconda]] | [[https://mamba.readthedocs.io/][Mamba]]           | [[https://anaconda.org/][Anaconda.org]]/[[https://conda-forge.org/][conda-forge]] |
 | [[https://asdf-vm.com/][asdf-vm]]              | [[https://asdf-vm.com/guide/getting-started.html][Install]]   | /                 | [[https://asdf-vm.com/manage/plugins.html][Plugins]]     |
 | [[https://nanobox.io/][Nanobox]]              | [[https://nanobox.io/pricing/][Buy]]       | nanobox(Built-in) | None        |
 | [[https://puppet.com/][Puppet]]               | [[https://puppet.com/download-puppet-enterprise][Download]]  | [[https://forge.puppet.com/][Forge]](Built-in)   | [[https://forge.puppet.com/][PuppetForge]] |
