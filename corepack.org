@@ -1,0 +1,45 @@
+#+TITLE:     Corepack — the tool, the timeline, and the politics
+#+OPTIONS: toc:nil creator:nil author:nil email:nil timestamp:nil html-postamble:nil
+
+The story of the Node.js ecosystem around Corepack: what the tool is, why it shipped, why it was unbundled, and what it means for daily tooling.
+
+* What Corepack is
+- A tool from the Node.js project that manages the *package manager itself* on a per-project basis.
+- Reads the ~packageManager~ field of ~package.json~ (e.g. ~"packageManager": "pnpm@9.12.0"~), then downloads, caches and shims that exact yarn/pnpm/npm version.
+- Effectively a version manager for package managers — the mirror of nvm/fnm, which manage the runtime.
+
+* The engines angle
+~engines~ pins the runtime; Corepack's ~packageManager~ field pins the installer. For the plain nvm+npm crowd this was never a problem: switching Node versions automatically switched the npm version, so ~engines.node~ covered both halves. Corepack was designed to give that same one-switch guarantee to yarn/pnpm users: nvm handles the runtime, Corepack handles yarn/pnpm — no separate global installs to babysit.
+
+* Timeline
+| When      | What happened                                                             |
+|-----------+---------------------------------------------------------------------------|
+| 2021-09   | Corepack ships in Node 16.9 / 14.18, enabled by default.                  |
+| 2021-2023 | Mixed reception: shim magic, surprise downloads, performance complaints.  |
+| 2023-2024 | TSC debates removal; Linux distros (Debian/Fedora) object to bundling.    |
+| 2024-03   | Node TSC votes to remove Corepack from Node distributions.                |
+| 2025      | Deprecation warnings across release lines.                                |
+| late 2025 | Node 25 ships WITHOUT Corepack; it continues as a standalone npm package. |
+
+* Official rationale (Node TSC side)
+- Bundling third-party tools bloats Node's release cycle.
+- Breaks distro packaging policies (Debian/Fedora cannot ship Node with third-party tools inside).
+- Node would be answerable for security bugs in tools it does not maintain.
+
+* The grievances (yarn/pnpm side)
+- npm remains bundled — despite npm Inc. being owned by GitHub/Microsoft, not OpenJS.
+- Yarn/pnpm users are pushed back to manual global installs or third-party tools (Volta, mise) — or installing Corepack itself by hand.
+- The "neutral bridge" experiment ends, and only the incumbent's bridge survives.
+- Yarn and pnpm maintainers publicly called the vote a hostile act.
+
+* Opinion
+#+BEGIN_QUOTE
+It was never "Corepack is broken, we removed it." It was unbundled — and the asymmetry is the message: Microsoft's npm stays in the box, the underdogs lose the bridge that made them first-class. A polite unbundling is still a fuck-you.
+#+END_QUOTE
+
+For nvm+npm users life never changed. Only the pnpm/yarn crowd must now run a second version manager (standalone Corepack, Volta, or mise) — which is precisely the problem Corepack was created to solve in 2021.
+
+* Sources
+- [[https://github.com/nodejs/corepack][Corepack repository]]
+- [[https://nodejs.org/api/packages.html#packagemanager][Node.js docs: packageManager field]]
+- Verify exact dates/vote: search the [[https://github.com/nodejs/TSC][Node.js TSC]] minutes for the Corepack unbundling vote.
